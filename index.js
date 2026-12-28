@@ -8,6 +8,23 @@ let finalizado = false;
 let carregado = false;
 let rodando = false
 
+async function saveGame(data) {
+    try {
+        await ytgame.game.saveData(JSON.stringify(data));
+    } catch (e) {
+        console.error("Erro ao salvar:", e);
+    }
+}
+
+async function loadGame() {
+    try {
+        const data = await ytgame.game.loadData();
+        return data ? JSON.parse(data) : {};
+    } catch (e) {
+        return {};
+    }
+}
+
 const musicas = {
     sm: new Audio("./music/SMMP3.mp3"),
 }
@@ -148,6 +165,7 @@ async function carregarRoteiro() {
     console.log("ROTEIRO:", roteiro);
 }
 
+await saveGame({aura: "ego"})
 
 // ==========================================================
 // PARSER
