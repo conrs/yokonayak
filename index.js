@@ -1,3 +1,7 @@
+ytgame.game.firstFrameReady();
+
+// Quando o menu principal estiver pronto:
+ytgame.game.gameReady();
 let roteiro = [];
 let fila = [];
 let finalizado = false;
